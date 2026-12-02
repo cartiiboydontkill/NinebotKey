@@ -8,8 +8,8 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
-    timeout-minutes: 20
+    runs-on: macos-13
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
