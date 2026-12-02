@@ -8,8 +8,12 @@ on:
 
 jobs:
   build:
-    runs-on: macos-13
-    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-13, macos-14]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -24,12 +28,11 @@ jobs:
       - name: 上传 IPA
         uses: actions/upload-artifact@v4
         with:
-          name: NinebotKey-unsigned-ipa
+          name: NinebotKey-unsigned-ipa-${{ matrix.os }}
           path: build/NinebotKey-unsigned.ipa
           if-no-files-found: error
 
       - name: 失败时导出日志
         if: failure()
         run: |
-          echo "--- build dir ---"
           ls -la build 2>/dev/null || true
